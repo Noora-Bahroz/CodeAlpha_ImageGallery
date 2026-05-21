@@ -1,0 +1,697 @@
+/* ═══════════════════════════════════════════════════════════════
+   style.css  —  LUMINA Image Gallery
+   Sections:
+     1. CSS Variables & Reset
+     2. Noise Overlay
+     3. Header
+     4. Divider
+     5. Filter Bar
+     6. Gallery Grid  (Masonry via CSS columns)
+     7. Gallery Item & Hover Effects
+     8. Lightbox
+     9. Empty State & Footer
+    10. Responsive Breakpoints
+═══════════════════════════════════════════════════════════════ */
+
+
+/* ─────────────────────────────────────────
+   1. CSS VARIABLES & RESET
+───────────────────────────────────────── */
+:root {
+  --bg:           #000000;
+  --surface:      #160e0e;
+  --border:       #1e1e1e;
+  --accent:       #ffffff;   /* gold */
+  --accent2:      #b84018;   /* rust red */
+  --text:         #ac7031;
+  --muted:        #ffffff;
+  --card-radius:  4px;
+
+  --transition-fast:   0.2s ease;
+  --transition-mid:    0.35s ease;
+  --transition-slow:   0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+
+/* ─────────────────────────────────────────
+   2. NOISE OVERLAY
+   A subtle grain texture layered over the
+   whole page for a film-like feel.
+───────────────────────────────────────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.55;
+}
+
+
+/* ─────────────────────────────────────────
+   3. HEADER
+───────────────────────────────────────── */
+.site-header {
+  padding: 48px 48px 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(52px, 8vw, 96px); /* scales between 52px–96px */
+  letter-spacing: 0.05em;
+  line-height: 1;
+  color: var(--text);
+}
+
+/* The gold "I" in LUMINA */
+.logo span {
+  color: var(--accent);
+}
+
+.logo-sub {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.tagline {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-bottom: 14px;
+}
+
+
+/* ─────────────────────────────────────────
+   4. DIVIDER
+───────────────────────────────────────── */
+.divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    var(--accent) 0%,
+    var(--border) 60%,
+    transparent 100%
+  );
+  margin: 24px 48px;
+}
+
+
+/* ─────────────────────────────────────────
+   5. FILTER BAR
+───────────────────────────────────────── */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 0 48px 32px;
+}
+
+.filter-label {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-right: 8px;
+}
+
+.filter-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 8px 20px;
+  border-radius: 2px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;           /* clip the slide-in background */
+  transition: color var(--transition-fast),
+              border-color var(--transition-fast);
+}
+
+/* The animated background that slides in on hover */
+.filter-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform: translateX(-100%);  /* starts off-screen left */
+  transition: transform var(--transition-fast);
+  z-index: -1;
+}
+
+.filter-btn:hover {
+  color: var(--bg);
+  border-color: var(--accent);
+}
+
+.filter-btn:hover::before {
+  transform: translateX(0);      /* slides in */
+}
+
+/* Active state (currently selected filter) */
+.filter-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+
+
+/* ─────────────────────────────────────────
+   6. GALLERY GRID  (CSS Masonry layout)
+   Uses CSS `columns` so images of different
+   heights sit flush — like a newspaper grid.
+───────────────────────────────────────── */
+.gallery-wrap {
+  padding: 0 40px 80px;
+}
+
+.gallery {
+  columns: 4 280px;   /* max 4 columns, min 280px each */
+  column-gap: 12px;
+}
+
+
+/* ─────────────────────────────────────────
+   7. GALLERY ITEM & HOVER EFFECTS
+───────────────────────────────────────── */
+.gallery-item {
+  break-inside: avoid;          /* never split an image across columns */
+  margin-bottom: 12px;
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: var(--card-radius);
+  background: var(--surface);
+
+  /* Staggered fade-up entrance animation
+     (delay is set inline by JavaScript) */
+  animation: fadeUp 0.5s ease both;
+}
+
+/* Items filtered out are simply hidden */
+.gallery-item.hidden {
+  display: none;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* The photo itself */
+.gallery-item img {
+  width: 100%;
+  display: block;
+  transition: transform var(--transition-slow);
+  border-radius: var(--card-radius);
+}
+
+/* Zoom in on hover */
+.gallery-item:hover img {
+  transform: scale(1.07);
+}
+
+/* ── Dark gradient overlay that appears on hover ── */
+.item-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.85) 0%,
+    rgba(0, 0, 0, 0.1) 50%,
+    transparent 100%
+  );
+  opacity: 0;
+  transition: opacity var(--transition-mid);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 16px;
+  border-radius: var(--card-radius);
+}
+
+.gallery-item:hover .item-overlay {
+  opacity: 1;
+}
+
+/* Title text inside overlay */
+.item-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  color: var(--text);
+  transform: translateY(8px);
+  transition: transform var(--transition-mid);
+}
+
+/* Category label inside overlay */
+.item-cat {
+  font-size: 9px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--accent);
+  transform: translateY(8px);
+  transition: transform var(--transition-mid) 0.04s; /* tiny delay */
+}
+
+/* Slide text up when hovering */
+.gallery-item:hover .item-title,
+.gallery-item:hover .item-cat {
+  transform: translateY(0);
+}
+
+/* ── Expand / fullscreen icon (top-right corner) ── */
+.expand-icon {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+  backdrop-filter: blur(4px);
+}
+
+.expand-icon svg {
+  width: 14px;
+  height: 14px;
+  stroke: white;
+  fill: none;
+  stroke-width: 2;
+}
+
+.gallery-item:hover .expand-icon {
+  opacity: 1;
+}
+
+
+/* ─────────────────────────────────────────
+   8. LIGHTBOX
+   Full-screen overlay that opens when you
+   click a gallery image.
+───────────────────────────────────────── */
+
+/* The outer shell — covers the entire viewport */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* Hidden by default */
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+/* Visible state (toggled by JS) */
+.lightbox.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* Semi-transparent blurred backdrop */
+.lb-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 4, 3, 0.96);
+  backdrop-filter: blur(12px);
+}
+
+/* Inner layout: [prev] [image] [info] [next] */
+.lb-container {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 24px;
+  max-width: min(90vw, 1100px);
+  width: 100%;
+}
+
+/* The image wrapper */
+.lb-img-wrap {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lb-img-wrap img {
+  max-height: 80vh;
+  max-width: 100%;
+  border-radius: 4px;
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.8);
+  display: block;
+
+  /* Transition used when switching images */
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+/* Class added by JS during image swap */
+.lb-img-wrap img.switching {
+  opacity: 0;
+  transform: scale(0.97);
+}
+
+/* ── Info panel (right side) ── */
+.lb-info {
+  width: 200px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lb-cat {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.lb-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 36px;
+  line-height: 1.05;
+  letter-spacing: 0.05em;
+  color: var(--text);
+}
+
+.lb-desc {
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.lb-counter {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  margin-top: 12px;
+}
+
+.lb-counter span {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* ── Prev / Next navigation buttons ── */
+.lb-nav {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all var(--transition-fast);
+}
+
+.lb-nav:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.lb-nav svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+}
+
+/* ── Close (×) button ── */
+.lb-close {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  z-index: 10;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+.lb-close:hover {
+  border-color: var(--accent2);
+  background: var(--accent2);
+}
+
+.lb-close svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2.5;
+}
+
+/* ── Dot progress strip ── */
+.lb-progress {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  z-index: 10;
+}
+
+.lb-dot {
+  width: 24px;
+  height: 2px;
+  background: var(--border);
+  border-radius: 2px;
+  transition: background 0.2s ease, width 0.2s ease;
+  cursor: pointer;
+}
+
+.lb-dot.active {
+  background: var(--accent);
+  width: 40px;   /* active dot is wider */
+}
+
+/* Keyboard shortcut hint */
+.kb-hint {
+  position: absolute;
+  bottom: 60px;
+  right: 24px;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  z-index: 10;
+}
+
+
+/* ─────────────────────────────────────────
+   9. EMPTY STATE & FOOTER
+───────────────────────────────────────── */
+
+/* Shown when a filter has zero matching images */
+.empty-state {
+  display: none;
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--muted);
+}
+
+.empty-state.show {
+  display: block;
+}
+
+.empty-state p {
+  font-size: 13px;
+  letter-spacing: 0.1em;
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--border);
+  margin: 0 48px;
+  padding: 24px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.site-footer p {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.count-badge span {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+
+/* ─────────────────────────────────────────
+   10. RESPONSIVE BREAKPOINTS
+   ─────────────────────────────────────────
+   RESPONSIVE DESIGN means the layout
+   automatically adapts to the viewer's
+   screen width — you do NOT create separate
+   pages. One page, multiple layouts:
+
+   ┌──────────────────────────────────────────┐
+   │  > 1200px  Desktop / Large screen        │
+   │  4 columns · full header & info panel    │
+   ├──────────────────────────────────────────┤
+   │  901–1200px  Small laptop / tablet land  │
+   │  3 columns · condensed padding           │
+   ├──────────────────────────────────────────┤
+   │  601–900px   Tablet portrait             │
+   │  2 columns · info panel hidden           │
+   ├──────────────────────────────────────────┤
+   │  ≤ 600px   Mobile                        │
+   │  2 columns · smaller nav buttons         │
+   ├──────────────────────────────────────────┤
+   │  ≤ 380px   Small phone (SE, etc.)        │
+   │  1 column  · single-stack layout         │
+   └──────────────────────────────────────────┘
+───────────────────────────────────────── */
+
+/* ── Tablet landscape & small laptop (≤ 1200px) ── */
+@media (max-width: 1200px) {
+  .gallery {
+    columns: 3 240px;
+  }
+}
+
+/* ── Tablet portrait (≤ 900px) ── */
+@media (max-width: 900px) {
+  /* Tighten up horizontal padding */
+  .site-header,
+  .filter-bar,
+  .gallery-wrap {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .divider       { margin-left: 24px; margin-right: 24px; }
+  .site-footer   { margin: 0 24px; }
+
+  /* Two-column grid */
+  .gallery { columns: 2 200px; }
+
+  /* Hide the text info panel in lightbox — screen too narrow */
+  .lb-info   { display: none; }
+  .lb-container { gap: 12px; padding: 16px; }
+
+  /* Hide keyboard hint on touch devices */
+  .kb-hint   { display: none; }
+}
+
+/* ── Mobile (≤ 600px) ── */
+@media (max-width: 600px) {
+  .site-header,
+  .filter-bar,
+  .gallery-wrap {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .divider     { margin-left: 16px; margin-right: 16px; }
+  .site-footer { margin: 0 16px; }
+
+  /* Tighter grid gap on mobile */
+  .gallery { columns: 2 140px; column-gap: 8px; }
+  .gallery-item { margin-bottom: 8px; }
+
+  /* Smaller nav buttons */
+  .lb-nav {
+    width: 36px;
+    height: 36px;
+  }
+
+  .lb-nav svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* Smaller filter buttons */
+  .filter-btn {
+    font-size: 10px;
+    padding: 6px 14px;
+  }
+}
+
+/* ── Small phones (≤ 380px) ── */
+@media (max-width: 380px) {
+  .gallery {
+    columns: 1;   /* single column stack */
+  }
+
+  .logo {
+    font-size: 48px;
+  }
+}

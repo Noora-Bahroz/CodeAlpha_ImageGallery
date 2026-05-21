@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NOORA — Image Gallery</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       HEADER
+  ═══════════════════════════════════════ -->
+  <header class="site-header">
+    <div class="header-left">
+      <h1 class="logo">NO<span>O</span>RA</h1>
+      <p class="logo-sub">Visual Archive</p>
+    </div>
+    <p class="tagline">Curated Collection · 16 Images</p>
+  </header>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════════════
+       FILTER BAR
+  ═══════════════════════════════════════ -->
+  <nav class="filter-bar" aria-label="Image categories">
+    <span class="filter-label">Filter —</span>
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="nature">Nature</button>
+    <button class="filter-btn" data-filter="architecture">Architecture</button>
+    <button class="filter-btn" data-filter="people">People</button>
+    <button class="filter-btn" data-filter="abstract">Abstract</button>
+  </nav>
+
+  <!-- ═══════════════════════════════════════
+       GALLERY GRID
+  ═══════════════════════════════════════ -->
+  <main class="gallery-wrap">
+
+    <div class="gallery" id="gallery">
+
+      <!-- NATURE -->
+      <div class="gallery-item" data-cat="nature" data-title="Mountain Dusk"
+           data-desc="Golden hour fades over jagged peaks, casting long shadows across snow-covered ridgelines.">
+        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80" alt="Mountain Dusk" loading="lazy"/>
+        <div class="expand-icon">
+          <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/>
+          <line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        </div>
+        <div class="item-overlay">
+          <span class="item-cat">Nature</span>
+          <span class="item-title">Mountain Dusk</span>
+        </div>
+      </div>
+
+      <!-- ARCHITECTURE -->
+      <div class="gallery-item" data-cat="architecture" data-title="Grid Iron"
+           data-desc="Steel and glass intersect in a hypnotic lattice — the skeleton of a modern high-rise.">
+        <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=600&q=80" alt="Grid Iron" loading="lazy"/>
+        <div class="expand-icon">
+          <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/>
+          <line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        </div>
+        <div class="item-overlay">
+          <span class="item-cat">Architecture</span>
+          <span class="item-title">Grid Iron</span>
+        </div>
+      </div>
+
+      <!-- PEOPLE -->
+      <div class="gallery-item" data-cat="people" data-title="The Wanderer"
+           data-desc="A lone figure navigates the chaos of a rain-soaked city street, umbrella tilted against the wind.">
+        <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=600&q=80" alt="The Wanderer" loading="lazy"/>
+        <div class="expand-icon">
+          <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/>
+          <line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        </div>
+        <div class="item-overlay">
+          <span class="item-cat">People</span>
+          <span class="item-title">The Wanderer</span>
+        </div>
+      </div>
+
+      <!-- ABSTRACT -->
+      <div class="gallery-item" data-cat="abstract" data-title="Liquid Drift"
+           data-desc="Pigment swirls through water in slow motion, forming impossible shapes that bloom and dissolve.">
+        <img src="https://images.unsplash.com/photo-1541701494587-cb58502866ab?w=600&q=80" alt="Liquid Drift" loading="lazy"/>
+        <div class="expand-icon">
+          <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/>
+          <line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        </div>
+        <div class="item-overlay">
+          <span class="item-cat">Abstract</span>
+          <span class="item-title">Liquid Drift</span>
+        </div>
+      </div>
+
+      <!-- NATURE -->
+      <div class="gallery-item" data-cat="nature" data-title="Boreal Mirror"
+           data-desc="A still lake perfectly reflects a pine forest at dawn, the world folded onto itself in silence.">
+        <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600&q=80" alt="Boreal Mirror" loading="lazy"/>
+        <div class="expand-icon">
+          <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/>
+          <line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        </div>
+        <div class="item-overlay">
+          <span class="item-cat">Nature</span>
+          <span class="item-title">Boreal Mirror</span>
+        </div>
+      </div>
+
+      <!-- ARCHITECTURE -->
+      <div class="gallery-item" data-cat="architecture" data-title="Stairwell No.7"
+           data-desc="A Brutalist spiral staircase winds upward — each concrete step a meditation on form over function.">
+        <img src="https://images.unsplash.com/photo-1555636222-cae831e670b3?w=600&q=80" alt="Stairwell No.7" loading="lazy"/>
+        <div class="expand-icon">
+          <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/>
+          <line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        </div>
+        <div class="item-overlay">
+          <span class="item-cat">Architecture</span>
+          <span class="item-title">Stairwell No.7</span>
+        </div>
+      </div>
+
+      <!-- PEOPLE -->
+      <div class="gallery-item" data-cat="people" data-title="Market Hour"
+           data-desc="Vendors and buyers blur into a sea of motion and colour as the morning market peaks.">
+        <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=600&q=80" alt="Market Hour" loading="lazy"/>
+        <div class="expand-icon">
+          <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/>
+          <line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        </div>
+        <div class="item-overlay">
+          <span class="item-cat">People</span>
+          <span class="item-title">Market Hour</span>
+        </div>
+      </div>
+
+      <!-- ABSTRACT -->
+      <div class="gallery-item" data-cat="abstract" data-title="Signal Noise"
+           data-desc="A distorted transmission of pure colour — digital artifacts frozen between order and entropy.">
+        <img src="https://images.unsplash.com/photo-1557672172-298e090bd0f1?w=600&q=80" alt="Signal Noise" loading="lazy"/>
+        <div class="expand-icon">
+          <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/>
+          <line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        </div>
+        <div class="item-overlay">
+          <span class="item-cat">Abstract</span>
+          <span class="item-title">Signal Noise</span>
+        </div>
+      </div>
+
+      <!-- NATURE -->
+      <div class="gallery-item" data-cat="nature" data-title="Desert Spine"
+           data-desc="Wind-sculpted dunes ripple across the frame, their ridgelines sharp as knife edges at noon.">
+        <img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=600&q=80" alt="Desert Spine" loading="lazy"/>
+        <div class="expand-icon">
+          <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/>
+          <line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        </div>
+        <div class="item-overlay">
+          <span class="item-cat">Nature</span>
+          <span class="item-title">Desert Spine</span>
+        </div>
+      </div>
+
+      <!-- ARCHITECTURE -->
+      <div class="gallery-item" data-cat="architecture" data-title="The Vault"
+           data-desc="Gothic arches soar overhead, stone ribs fanning out like bones of a vast creature caught in stone.">
+        <img src="https://images.unsplash.com/photo-1467803738586-46b7eb7b16a1?w=600&q=80" alt="The Vault" loading="lazy"/>
+        <div class="expand-icon">
+          <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/>
+          <line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        </div>
+        <div class="item-overlay">
+          <span class="item-cat">Architecture</span>
+          <span class="item-title">The Vault</span>
+        </div>
+      </div>
+
+      <!-- PEOPLE -->
+      <div class="gallery-item" data-cat="people" data-title="Stillness"
+           data-desc="A subject holds absolute stillness amidst city noise, eyes tracing some distant point.">
+        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600&q=80" alt="Stillness" loading="lazy"/>
+        <div class="expand-icon">
+          <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/>
+          <line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        </div>
+        <div class="item-overlay">
+          <span class="item-cat">People</span>
+          <span class="item-title">Stillness</span>
+        </div>
+      </div>
+
+      <!-- ABSTRACT -->
+      <div class="gallery-item" data-cat="abstract" data-title="Fracture"
+           data-desc="Light splinters through a cracked prism, sending rainbow shards cascading across matte black paper.">
+        <img src="https://images.unsplash.com/photo-1550684376-efcbd6e3f031?w=600&q=80" alt="Fracture" loading="lazy"/>
+        <div class="expand-icon">
+          <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/>
+          <line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        </div>
+        <div class="item-overlay">
+          <span class="item-cat">Abstract</span>
+          <span class="item-title">Fracture</span>
+        </div>
+      </div>
+
+      <!-- NATURE -->
+      <div class="gallery-item" data-cat="nature" data-title="Aurora Thread"
+           data-desc="Ribbons of green and violet aurora weave across a starfield above a frozen Scandinavian lake.">
+        <img src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=600&q=80" alt="Aurora Thread" loading="lazy"/>
+        <div class="expand-icon">
+          <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/>
+          <line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        </div>
+        <div class="item-overlay">
+          <span class="item-cat">Nature</span>
+          <span class="item-title">Aurora Thread</span>
+        </div>
+      </div>
+
+      <!-- ARCHITECTURE -->
+      <div class="gallery-item" data-cat="architecture" data-title="Glass Membrane"
+           data-desc="A contemporary facade reflects the sky in distorted panels, blurring building and cloud.">
+        <img src="https://images.unsplash.com/photo-1448630360428-65456885c650?w=600&q=80" alt="Glass Membrane" loading="lazy"/>
+        <div class="expand-icon">
+          <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/>
+          <line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        </div>
+        <div class="item-overlay">
+          <span class="item-cat">Architecture</span>
+          <span class="item-title">Glass Membrane</span>
+        </div>
+      </div>
+
+      <!-- PEOPLE -->
+      <div class="gallery-item" data-cat="people" data-title="Chroma Portrait"
+           data-desc="Split-toned light cuts across a face in profile — half cold blue shadow, half warm amber.">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80" alt="Chroma Portrait" loading="lazy"/>
+        <div class="expand-icon">
+          <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/>
+          <line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        </div>
+        <div class="item-overlay">
+          <span class="item-cat">People</span>
+          <span class="item-title">Chroma Portrait</span>
+        </div>
+      </div>
+
+      <!-- ABSTRACT -->
+      <div class="gallery-item" data-cat="abstract" data-title="Waveform"
+           data-desc="Sound visualised — a dense oscilloscope wave rendered in deep indigo on off-white cartridge.">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Waveform" loading="lazy"/>
+        <div class="expand-icon">
+          <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/>
+          <line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        </div>
+        <div class="item-overlay">
+          <span class="item-cat">Abstract</span>
+          <span class="item-title">Waveform</span>
+        </div>
+      </div>
+
+    </div><!-- end .gallery -->
+
+    <!-- Empty state shown when a filter has no results -->
+    <div class="empty-state" id="emptyState">
+      <p>No images found in this category.</p>
+    </div>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════ -->
+  <footer class="site-footer">
+    <p>Lumina Gallery &copy; 2025</p>
+    <p class="count-badge">Showing <span id="visibleCount">16</span> of 16 images</p>
+  </footer>
+
+  <!-- ═══════════════════════════════════════
+       LIGHTBOX  (hidden by default)
+  ═══════════════════════════════════════ -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+
+    <!-- dark blurred backdrop -->
+    <div class="lb-backdrop" id="lbBackdrop"></div>
+
+    <!-- close button -->
+    <button class="lb-close" id="lbClose" aria-label="Close lightbox">
+      <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+
+    <!-- main content: prev | image | next -->
+    <div class="lb-container">
+
+      <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous image">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+
+      <div class="lb-img-wrap">
+        <img id="lbImg" src="" alt="Lightbox image"/>
+      </div>
+
+      <!-- info panel (hidden on small screens via CSS) -->
+      <div class="lb-info">
+        <span class="lb-cat"  id="lbCat"></span>
+        <h2  class="lb-title" id="lbTitle"></h2>
+        <p   class="lb-desc"  id="lbDesc"></p>
+        <p   class="lb-counter">
+          Image <span id="lbCurrent">1</span> of <span id="lbTotal">16</span>
+        </p>
+      </div>
+
+      <button class="lb-nav lb-next" id="lbNext" aria-label="Next image">
+        <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+
+    </div><!-- end .lb-container -->
+
+    <!-- dot strip at the bottom -->
+    <div class="lb-progress" id="lbProgress"></div>
+
+    <!-- keyboard hint -->
+    <p class="kb-hint">← → navigate &nbsp;·&nbsp; ESC close</p>
+
+  </div><!-- end .lightbox -->
+
+  <script src="script.js"></script>
+</body>
+</html>
